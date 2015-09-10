@@ -3,7 +3,8 @@ This is the result of the Hackaton for the 10 Pines team
 
 ## Introduction
 
-This project is a prototype to test the ruby barrister gem, which is an implementation of the [Barrister RPC](http://barrister.bitmechanic.com/index.html). > Barrister currently provides a way to express a type system for an interface and validate that requests and responses comply with that type system.
+This project is a prototype to test the ruby barrister gem, which is an implementation of the [Barrister RPC](http://barrister.bitmechanic.com/index.html). 
+> Barrister currently provides a way to express a type system for an interface and validate that requests and responses comply with that type system.
 
 There's an heroku instance to play with it [here](https://barrister-fulfillment-service.herokuapp.com/). 
 
@@ -26,3 +27,23 @@ To test this, you can send a POST request with the following payload:
 And the response will be:
 {"jsonrpc":"2.0","error":{"code":-32000,"message":"Unknown error: Esto es una exception!!"},"id":1}
 
+* Barrister performs automatic conversions, based on the interface defined and fails if the value sent cannot be converted to the type defined.
+
+For example, if you send a string value where you should be sending a float:
+{
+ "jsonrpc": "2.0",
+ "method": "FulfillmentJobSystem.create",
+ "params": [1, "J1", {"value": "asd"}],
+  "id": 1
+}
+You will get the following error:
+{
+jsonrpc: "2.0"
+error: {
+code: -32602
+message: "Param[2].value expects type 'float' but got type 'String'"
+}-
+id: 1
+}
+
+ 
