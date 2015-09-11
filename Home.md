@@ -1,6 +1,8 @@
 Welcome to the fulfillment_job_service wiki! 
 This is the result of the Hackaton for the 10 Pines team
 
+There's a [video](https://www.youtube.com/watch?v=VgDisEJBep8) to explain the worked done here
+
 ## Introduction
 
 This project is a prototype to test the ruby barrister gem, which is an implementation of the [Barrister RPC](http://barrister.bitmechanic.com/index.html). 
